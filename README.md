@@ -197,6 +197,11 @@ Production deployments should replace the seed data in `Load()` with a database 
 - HSTS header (`Strict-Transport-Security: max-age=31536000; includeSubDomains`) on every response.
 - `<customErrors mode="RemoteOnly" />` suppresses stack-trace pages for remote clients.
 
+## Diagnostics
+
+- `Loom.Diagnostics.LoomLog.Current` is the ambient logger. Default implementation writes to `System.Diagnostics.Trace`. Replace at startup with `LoomLog.Set(new MyLogger())`.
+- `Loom.Diagnostics.RequestId` stamps a correlation identifier in `Application_BeginRequest`. Inbound `X-Request-Id` (alphanumeric + `-`/`_`, ≤64 chars) is reused; otherwise a fresh `Guid.NewGuid("N")` is generated. The identifier is echoed back as `X-Request-Id` on the response and included in `Application_Error` log lines.
+
 ## IIS Express configuration
 
 The `ORGANIZATION_SLUG` server variable must be on the IIS allowed list before URL Rewrite will set it. Locally:
@@ -237,8 +242,9 @@ The test project (`tests/Loom.Tests`) uses xUnit + Moq and covers `OrganizationC
 
 ## Known gaps and follow-ups
 
-- Logging is via `System.Diagnostics.Trace`. Swap in Serilog/NLog before production by introducing a logger interface and replacing the call sites.
-- No correlation/request ID stamped in `Application_BeginRequest`. Add for multi-tenant log aggregation.
 - The reserved list lives in two files (`OrganizationCache.ReservedSlugs` + `<rewriteMap>` in `Web.config`). Startup drift detection catches divergence; consider generating one from the other.
-- `OrganizationResolver.Resolve` is a long method with six branches. Extract per-branch helpers when the routing logic grows further.
-- The tenant home page (`tenants/home.aspx`) still contains a demo subdomain link gated by `Loom.Demo.SubdomainOrganizationSlug`. Move or remove for a clean reference template.
+- `OrganizationCache.Load()` returns hardcoded seed data. Production deployments need a database-backed loader; call `OrganizationCache.Reload()` to swap the snapshot.
+- The default `TraceLogger` writes to `System.Diagnostics.Trace`. Wire a structured logger (Serilog/NLog) via `LoomLog.Set` in `Application_Start` before production.
+- Baseline security headers beyond HSTS are not configured (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Content-Security-Policy`). Add per app requirements.
+- `<customErrors mode="RemoteOnly" />` has no `defaultRedirect`. Unhandled exceptions land on the generic ASP.NET error page on remote clients. Add a dedicated error page when adopting this template.
+- The CI workflow uses the third-party `darenm/Setup-VSTest` action. Replace with a first-party alternative or call `vstest.console.exe` directly from the VS install path.
