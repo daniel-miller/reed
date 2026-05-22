@@ -71,5 +71,21 @@ namespace Loom.Tests
             var url = OrganizationUrl.Resolve(null, "~/reports", "blue");
             Assert.Equal("/blue/reports", url);
         }
+
+        [Theory]
+        [InlineData("~/context-missing", "/context-missing")]
+        [InlineData("/context-missing", "/context-missing")]
+        [InlineData("context-missing", "/context-missing")]
+        [InlineData("~/healthz", "/healthz")]
+        public void AppScope_returns_root_relative_path(string input, string expected)
+        {
+            Assert.Equal(expected, OrganizationUrl.AppScope(input));
+        }
+
+        [Fact]
+        public void AppScope_throws_when_path_is_null()
+        {
+            Assert.Throws<ArgumentNullException>(() => OrganizationUrl.AppScope(null));
+        }
     }
 }

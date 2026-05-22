@@ -22,6 +22,21 @@ namespace Loom
         }
 
         /// <summary>
+        /// Returns a root-relative URL that bypasses tenant prefixing. Use for
+        /// app-scope destinations such as error pages, healthz, or login. The
+        /// leading <c>~</c> and any leading slashes are normalized to a single
+        /// leading <c>/</c>.
+        /// </summary>
+        public static string AppScope(string relativePath)
+        {
+            if (relativePath == null) throw new ArgumentNullException(nameof(relativePath));
+
+            var cleanPath = relativePath.TrimStart('~').TrimStart('/');
+
+            return "/" + cleanPath;
+        }
+
+        /// <summary>
         /// Returns an absolute URL resolved to the current organization account.
         /// </summary>
         public static string ResolveAbsolute(HttpContextBase context, string relativePath, string organizationSlug = null)

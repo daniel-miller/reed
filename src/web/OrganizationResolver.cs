@@ -160,7 +160,10 @@ namespace Loom
             if (TryHandleLegacySubdomainRedirect(context))
                 return;
 
-            var url = OrganizationUrl.Resolve(context, "~/context-missing", OrganizationCache.EmptySlug);
+            // App-scope redirect — error pages are reserved at the root, not
+            // tenant-scoped. Tenant-prefixing would route through the rewrite
+            // and look up a tenant page that does not exist.
+            var url = OrganizationUrl.AppScope("~/context-missing");
             RedirectAndComplete(context, url);
         }
 
@@ -193,7 +196,7 @@ namespace Loom
 
         private static void RedirectToContextInvalid(HttpContextBase context, string requestedSlug)
         {
-            var url = OrganizationUrl.Resolve(context, "~/context-invalid", OrganizationCache.EmptySlug)
+            var url = OrganizationUrl.AppScope("~/context-invalid")
                       + $"?requested={HttpUtility.UrlEncode(requestedSlug)}";
 
             RedirectAndComplete(context, url);
