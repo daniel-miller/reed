@@ -25,9 +25,13 @@ namespace Loom
 
         private const string RemoteDomainSettingKey = "Loom.RemoteDomain";
 
+        private const string CanonicalHostSettingKey = "Loom.CanonicalHost";
+
         private const string LocalDomain = "localhost";
 
         private static readonly string RemoteDomain = LoadRemoteDomain();
+
+        private static readonly string CanonicalHost = LoadCanonicalHost();
 
         private static readonly Regex LegacySubdomainPattern = new Regex(
             @"^(?<environment>(?:local|sandbox|dev)-)?(?<organization>"
@@ -46,6 +50,17 @@ namespace Loom
             }
 
             return value.Trim().ToLowerInvariant();
+        }
+
+        private static string LoadCanonicalHost()
+        {
+            var value = ConfigurationManager.AppSettings[CanonicalHostSettingKey];
+
+            // Falls back to RemoteDomain when unset so deployments without a dedicated
+            // canonical host (apex-only) keep working.
+            return string.IsNullOrWhiteSpace(value)
+                ? RemoteDomain
+                : value.Trim().ToLowerInvariant();
         }
 
         /// <summary>
@@ -151,13 +166,23 @@ namespace Loom
 
         private static void HandleNoSlug(HttpContextBase context)
         {
+            // Legacy subdomain redirect must run before the reserved-segment check
+            // because reserved paths (e.g. /organizations/search) on a legacy
+            // subdomain still need to be redirected to the canonical host with the
+            // tenant prefix prepended.
+            if (TryHandleLegacySubdomainRedirect(context))
+                return;
+
             // GitHub-style convention: when IIS did not set a tenant slug, the
             // first URL segment may be a reserved app-scope path. Reserved paths
             // resolve in app-scope (no tenant context).
             if (IsReservedFirstSegment(context.Request.Url))
                 return;
 
-            if (TryHandleLegacySubdomainRedirect(context))
+            // Root path on the canonical host renders the app-scope landing page.
+            // Do not redirect to context-missing in this case.
+            var path = context.Request.Url?.AbsolutePath;
+            if (string.IsNullOrEmpty(path) || path == "/")
                 return;
 
             // App-scope redirect — error pages are reserved at the root, not
@@ -170,7 +195,16 @@ namespace Loom
         private static bool TryHandleLegacySubdomainRedirect(HttpContextBase context)
         {
             var request = context.Request;
-            var match = LegacySubdomainPattern.Match(request.Url.Host);
+            var host = request.Url.Host;
+
+            // The canonical host itself can also match the subdomain pattern when
+            // its first label happens to be a valid slug format (e.g.
+            // "work.example.com"). Skip it explicitly so we never redirect from the
+            // canonical host to itself.
+            if (string.Equals(host, CanonicalHost, System.StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            var match = LegacySubdomainPattern.Match(host);
             if (!match.Success) return false;
 
             var organization = match.Groups["organization"].Value;
@@ -179,7 +213,7 @@ namespace Loom
             var environment = match.Groups["environment"].Value.TrimEnd('-');
 
             var targetHost = string.IsNullOrEmpty(environment)
-                ? RemoteDomain
+                ? CanonicalHost
                 : environment == "local"
                     ? LocalDomain
                     : $"{environment}.{RemoteDomain}";

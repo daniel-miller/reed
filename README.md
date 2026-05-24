@@ -191,6 +191,27 @@ var url = OrganizationUrl.Resolve(null, "~/reports", "blue");
 
 Production deployments should replace the seed data in `Load()` with a database read and call `Reload()` on a schedule or via an admin endpoint.
 
+## Legacy subdomain redirect
+
+Hosts of the form `{environment}-{slug}.{RemoteDomain}` or `{slug}.{RemoteDomain}` are redirected to the path-based form on the canonical host. Configure with:
+
+```xml
+<add key="Loom.RemoteDomain" value="example.com" />
+<add key="Loom.CanonicalHost" value="work.example.com" />
+```
+
+Behavior for `Loom.RemoteDomain=example.com`, `Loom.CanonicalHost=work.example.com`:
+
+| Inbound | Redirects to |
+|---|---|
+| `https://red.example.com/` | `https://work.example.com/red` |
+| `https://red.example.com/organizations/search` | `https://work.example.com/red/organizations/search` |
+| `https://local-red.example.com/about` | `https://localhost/red/about` |
+| `https://sandbox-red.example.com/about` | `https://sandbox.example.com/red/about` |
+| `https://work.example.com/red/about` | no redirect (already canonical) |
+
+`Loom.CanonicalHost` is optional and defaults to `Loom.RemoteDomain`. The subdomain check runs before the reserved-path short-circuit so that legacy URLs like `https://red.example.com/organizations/search` still redirect even though `organizations` is a reserved name.
+
 ## HTTPS and security headers
 
 - `RedirectToHttps` URL Rewrite rule redirects HTTP to HTTPS unless the request is from `localhost`/`127.0.0.1` or a TLS-terminating proxy reports `X-Forwarded-Proto: https`.

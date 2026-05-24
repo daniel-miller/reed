@@ -112,10 +112,15 @@ namespace Loom.Tests
         }
 
         [Fact]
-        public void Resolve_redirects_to_context_missing_when_no_slug_and_no_subdomain_match()
+        public void Resolve_redirects_to_context_missing_for_unmatched_non_root_paths()
         {
-            // Host is "loom.example.com" which does not match the legacy subdomain pattern.
-            var (ctx, items, _) = BuildContext("/", serverVarSlug: null, host: "loom.example.com");
+            // Non-root path on a non-legacy host, no IIS slug, not reserved.
+            // Edge case: usually IIS would have set a slug; this simulates a request
+            // that bypassed the rewrite (e.g. an excluded file extension).
+            var (ctx, items, _) = BuildContext(
+                "/unreserved-orphan.css",
+                serverVarSlug: null,
+                host: "loom.example.com");
 
             OrganizationResolver.Resolve(ctx.Object);
 
@@ -136,6 +141,40 @@ namespace Loom.Tests
             Assert.Equal("RED", items[OrganizationResolver.SlugItemKey]);
             var settings = (OrganizationSettings)items[OrganizationResolver.SettingsItemKey];
             Assert.Equal("red", settings.Slug);
+        }
+
+        [Fact]
+        public void Resolve_redirects_legacy_subdomain_before_reserved_check()
+        {
+            // /organizations/search is a reserved app-scope path, but on a legacy
+            // subdomain (red.example.com) it must redirect to the canonical host
+            // with the tenant prefix prepended — not short-circuit as app-scope.
+            var (ctx, items, _) = BuildContext(
+                "/organizations/search",
+                serverVarSlug: null,
+                host: "red.example.com");
+
+            OrganizationResolver.Resolve(ctx.Object);
+
+            Assert.Null(items[OrganizationResolver.SlugItemKey]);
+            Mock.Get(ctx.Object.Response).Verify(
+                r => r.Redirect(It.Is<string>(s => s.Contains("/red/organizations/search")), false),
+                Times.Once);
+        }
+
+        [Fact]
+        public void Resolve_does_not_redirect_root_on_canonical_host()
+        {
+            // / on the canonical (or any) host should not redirect to context-missing.
+            // It falls through so the app-scope landing renders.
+            var (ctx, items, _) = BuildContext("/", serverVarSlug: null, host: "loom.example.com");
+
+            OrganizationResolver.Resolve(ctx.Object);
+
+            Assert.Null(items[OrganizationResolver.SlugItemKey]);
+            Mock.Get(ctx.Object.Response).Verify(
+                r => r.Redirect(It.IsAny<string>(), It.IsAny<bool>()),
+                Times.Never);
         }
     }
 }
