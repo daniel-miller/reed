@@ -123,7 +123,9 @@
     <Compile Include="healthz.aspx.designer.cs">
       <DependentUpon>healthz.aspx</DependentUpon>
     </Compile>
-    <Compile Include="tenants\TenantPage.cs" />
+    <Compile Include="tenants\TenantPage.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
     <Compile Include="tenants\home.aspx.cs">
       <DependentUpon>home.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
