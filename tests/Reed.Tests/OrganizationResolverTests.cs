@@ -83,6 +83,23 @@ namespace Reed.Tests
             Assert.Null(items[OrganizationResolver.SettingsItemKey]);
         }
 
+        [Theory]
+        [InlineData("/default.aspx")]
+        [InlineData("/about.aspx")]
+        [InlineData("/About.ASPX")]
+        public void Resolve_treats_a_page_file_name_as_its_reserved_path(string path)
+        {
+            // ASP.NET sees a request for / as /default.aspx once IIS applies the default document.
+            var (ctx, items, _) = BuildContext(path, serverVarSlug: null);
+
+            OrganizationResolver.Resolve(ctx.Object);
+
+            Assert.Null(items[OrganizationResolver.SlugItemKey]);
+            Mock.Get(ctx.Object.Response).Verify(
+                r => r.Redirect(It.IsAny<string>(), It.IsAny<bool>()),
+                Times.Never);
+        }
+
         [Fact]
         public void Resolve_stores_slug_when_path_first_segment_looks_reserved_post_rewrite()
         {

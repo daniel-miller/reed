@@ -265,6 +265,12 @@ namespace Reed
             var end = path.IndexOf('/', start);
             var first = end < 0 ? path.Substring(start) : path.Substring(start, end - start);
 
+            // A page asked for by its file name is the reserved path of the same name:
+            // /about.aspx is /about, and /default.aspx is how a request for / arrives.
+            const string PageExtension = ".aspx";
+            if (first.EndsWith(PageExtension, System.StringComparison.OrdinalIgnoreCase))
+                first = first.Substring(0, first.Length - PageExtension.Length);
+
             return OrganizationCache.IsReservedSlug(first);
         }
     }
