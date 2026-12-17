@@ -215,7 +215,8 @@ namespace Loom
             if (IsReservedSlug(slug))
                 return false;
 
-            if (!IsValidSlugFormat(slug))
+            // The format is lowercase; the lookup is not, so /RED reaches the red tenant.
+            if (!IsValidSlugFormat(slug.ToLowerInvariant()))
                 return false;
 
             return _organizations.ContainsKey(slug);
