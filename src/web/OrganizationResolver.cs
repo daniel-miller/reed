@@ -249,7 +249,9 @@ namespace Loom
         private static void RedirectAndComplete(HttpContextBase context, string url)
         {
             context.Response.Redirect(url, false);
-            context.ApplicationInstance.CompleteRequest();
+
+            // Null outside the IIS pipeline, as in a unit test.
+            context.ApplicationInstance?.CompleteRequest();
         }
 
         private static bool IsReservedFirstSegment(System.Uri url)

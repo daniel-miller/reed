@@ -29,13 +29,12 @@ namespace Loom.Tests
             var response = new Mock<HttpResponseBase>();
             response.Setup(r => r.Redirect(It.IsAny<string>(), It.IsAny<bool>()));
 
-            var app = new Mock<HttpApplication>();
-
             var ctx = new Mock<HttpContextBase>();
             ctx.SetupGet(c => c.Items).Returns(items);
             ctx.SetupGet(c => c.Request).Returns(request.Object);
             ctx.SetupGet(c => c.Response).Returns(response.Object);
-            ctx.SetupGet(c => c.ApplicationInstance).Returns(app.Object);
+            // No ApplicationInstance: HttpApplication.CompleteRequest is not virtual, so a
+            // mock of it would run the real method, which needs the IIS pipeline.
 
             return (ctx, items, serverVars);
         }
