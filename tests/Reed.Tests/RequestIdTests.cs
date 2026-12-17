@@ -1,11 +1,11 @@
 using System.Collections;
 using System.Collections.Specialized;
 using System.Web;
-using Loom.Diagnostics;
+using Reed.Diagnostics;
 using Moq;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class RequestIdTests
     {

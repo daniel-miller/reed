@@ -1,4 +1,4 @@
-﻿namespace Loom
+﻿namespace Reed
 {
     public interface IOrganizationContext
     {

@@ -2,7 +2,7 @@ using System.IO;
 using System.Text;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class OrganizationUrlResponseFilterTests
     {

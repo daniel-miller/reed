@@ -1,6 +1,6 @@
 using System;
 
-namespace Loom.Tenants
+namespace Reed.Tenants
 {
     public partial class About : TenantPage
     {

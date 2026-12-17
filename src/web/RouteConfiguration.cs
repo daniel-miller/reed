@@ -2,7 +2,7 @@
 
 using Microsoft.AspNet.FriendlyUrls;
 
-namespace Loom
+namespace Reed
 {
     public static class RouteConfiguration
     {

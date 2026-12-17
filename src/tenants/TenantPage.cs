@@ -2,7 +2,7 @@ using System;
 using System.Web;
 using System.Web.UI;
 
-namespace Loom.Tenants
+namespace Reed.Tenants
 {
     /// <summary>
     /// Base class for tenant-scoped pages. Wires the per-request organization

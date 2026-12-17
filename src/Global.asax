@@ -1,1 +1,1 @@
-﻿<%@ Application CodeBehind="Global.asax.cs" Inherits="Loom.Global" Language="C#" %>
+﻿<%@ Application CodeBehind="Global.asax.cs" Inherits="Reed.Global" Language="C#" %>

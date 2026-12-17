@@ -1,10 +1,10 @@
 using System;
 using System.Web;
 
-namespace Loom.Diagnostics
+namespace Reed.Diagnostics
 {
     /// <summary>
-    /// Per-request correlation identifier. Loom stamps one in
+    /// Per-request correlation identifier. Reed stamps one in
     /// <c>Application_BeginRequest</c>, propagates it through
     /// <c>HttpContext.Items</c>, and returns it to the client in the
     /// <c>X-Request-Id</c> response header.
@@ -15,7 +15,7 @@ namespace Loom.Diagnostics
     /// </summary>
     public static class RequestId
     {
-        public const string ItemKey = "Loom.RequestId";
+        public const string ItemKey = "Reed.RequestId";
         public const string HeaderName = "X-Request-Id";
 
         private const int MaxInboundLength = 64;

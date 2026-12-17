@@ -1,11 +1,11 @@
 using System;
 using System.Web.UI;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// App-scope about page served at <c>/about</c>. Renders without a tenant context.
-    /// Tenant about lives at <c>/{slug}/about</c> and is handled by <see cref="Loom.Tenants.About"/>.
+    /// Tenant about lives at <c>/{slug}/about</c> and is handled by <see cref="Reed.Tenants.About"/>.
     /// </summary>
     public partial class About : Page
     {

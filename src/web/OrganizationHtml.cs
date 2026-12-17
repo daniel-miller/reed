@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using System.Web;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// Helpers for rendering organization-related HTML safely.

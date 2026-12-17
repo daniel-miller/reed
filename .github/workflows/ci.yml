@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up MSBuild
-        # Loom.csproj is a legacy ASP.NET Web Application that requires VS MSBuild
+        # Reed.csproj is a legacy ASP.NET Web Application that requires VS MSBuild
         # (Microsoft.WebApplication.targets). dotnet build cannot load it.
         uses: microsoft/setup-msbuild@v2
 
@@ -28,13 +28,13 @@ jobs:
         uses: darenm/Setup-VSTest@v1.3
 
       - name: Restore packages
-        run: nuget restore loom.sln
+        run: nuget restore reed.sln
 
       - name: Build solution
-        run: msbuild loom.sln /p:Configuration=Release /p:Platform="Any CPU" /m
+        run: msbuild reed.sln /p:Configuration=Release /p:Platform="Any CPU" /m
 
       - name: Run tests
-        run: vstest.console.exe tests\Loom.Tests\bin\Release\net48\Loom.Tests.dll /logger:trx /ResultsDirectory:TestResults
+        run: vstest.console.exe tests\Reed.Tests\bin\Release\net48\Reed.Tests.dll /logger:trx /ResultsDirectory:TestResults
 
       - name: Upload test results
         if: always()

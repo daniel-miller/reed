@@ -5,14 +5,14 @@ using System.Web;
 using Moq;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class OrganizationResolverTests
     {
         private static (Mock<HttpContextBase> ctx, Hashtable items, NameValueCollection serverVars) BuildContext(
             string path,
             string serverVarSlug = null,
-            string host = "loom.example.com",
+            string host = "reed.example.com",
             string scheme = "https")
         {
             var items = new Hashtable();
@@ -119,7 +119,7 @@ namespace Loom.Tests
             var (ctx, items, _) = BuildContext(
                 "/unreserved-orphan.css",
                 serverVarSlug: null,
-                host: "loom.example.com");
+                host: "reed.example.com");
 
             OrganizationResolver.Resolve(ctx.Object);
 
@@ -166,7 +166,7 @@ namespace Loom.Tests
         {
             // / on the canonical (or any) host should not redirect to context-missing.
             // It falls through so the app-scope landing renders.
-            var (ctx, items, _) = BuildContext("/", serverVarSlug: null, host: "loom.example.com");
+            var (ctx, items, _) = BuildContext("/", serverVarSlug: null, host: "reed.example.com");
 
             OrganizationResolver.Resolve(ctx.Object);
 

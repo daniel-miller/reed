@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="context-missing.aspx.cs" Inherits="Loom.ContextMissing" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="context-missing.aspx.cs" Inherits="Reed.ContextMissing" %>
 
 <!DOCTYPE html>
 

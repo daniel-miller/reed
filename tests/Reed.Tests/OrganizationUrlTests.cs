@@ -4,7 +4,7 @@ using System.Web;
 using Moq;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class OrganizationUrlTests
     {

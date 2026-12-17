@@ -1,8 +1,8 @@
-using Loom;
+using Reed;
 using System.Collections.Generic;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class OrganizationCacheTests
     {

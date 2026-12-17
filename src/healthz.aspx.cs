@@ -1,7 +1,7 @@
 using System;
 using System.Web.UI;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// App-scope liveness probe served at <c>/healthz</c>. Returns a plain

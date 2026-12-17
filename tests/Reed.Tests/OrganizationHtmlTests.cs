@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class OrganizationHtmlTests
     {

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="context-invalid.aspx.cs" Inherits="Loom.ContextInvalid" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="context-invalid.aspx.cs" Inherits="Reed.ContextInvalid" %>
 
 <!DOCTYPE html>
 

@@ -1,13 +1,13 @@
 using System;
 using System.Diagnostics;
 
-namespace Loom.Diagnostics
+namespace Reed.Diagnostics
 {
     /// <summary>
-    /// Default <see cref="ILoomLogger"/> backed by <see cref="System.Diagnostics.Trace"/>.
+    /// Default <see cref="IReedLogger"/> backed by <see cref="System.Diagnostics.Trace"/>.
     /// Acceptable for development. Replace with a structured logger in production.
     /// </summary>
-    public sealed class TraceLogger : ILoomLogger
+    public sealed class TraceLogger : IReedLogger
     {
         public void Info(string format, params object[] args)
         {

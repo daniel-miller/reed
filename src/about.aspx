@@ -1,10 +1,10 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="about.aspx.cs" Inherits="Loom.About" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="about.aspx.cs" Inherits="Reed.About" %>
 
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title>About Loom</title>
+    <title>About Reed</title>
     <link href="/css/theme.css" rel="stylesheet" />
 </head>
 <body>
@@ -15,11 +15,11 @@
                 <a href="/">Home</a>
             </nav>
 
-            <h1>About Loom</h1>
+            <h1>About Reed</h1>
             <div class="breadcrumbs">Home / About</div>
 
             <p>
-                Loom is a prototype that demonstrates path-based multitenancy for ASP.NET Web Forms
+                Reed is a prototype that demonstrates path-based multitenancy for ASP.NET Web Forms
                 running on .NET Framework 4.8. It uses the GitHub URL convention: the first URL
                 segment is either a tenant slug or a reserved app-scope path.
             </p>

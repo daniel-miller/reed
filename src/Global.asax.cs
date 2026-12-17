@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Web;
 using System.Web.Routing;
-using Loom.Diagnostics;
+using Reed.Diagnostics;
 
-namespace Loom
+namespace Reed
 {
     public class Global : HttpApplication
     {
@@ -58,7 +58,7 @@ namespace Loom
             var slug = Context.Items[OrganizationResolver.SlugItemKey] as string;
             var path = Request?.Url?.PathAndQuery ?? "(no request url)";
 
-            LoomLog.Current.Error(
+            ReedLog.Current.Error(
                 "Unhandled exception. requestId={0} tenant={1} path={2}",
                 ex,
                 RequestId.Current ?? "(none)",

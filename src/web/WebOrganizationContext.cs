@@ -1,7 +1,7 @@
 using System;
 using System.Web;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// Reads the tenant slug and settings that <see cref="OrganizationResolver"/>

@@ -1,8 +1,8 @@
 using System;
-using Loom.Diagnostics;
+using Reed.Diagnostics;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
     public class TraceLoggerTests
     {

@@ -5,8 +5,8 @@
     <IsPackable>false</IsPackable>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <RootNamespace>Loom.Tests</RootNamespace>
-    <AssemblyName>Loom.Tests</AssemblyName>
+    <RootNamespace>Reed.Tests</RootNamespace>
+    <AssemblyName>Reed.Tests</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Loom.csproj" />
+    <ProjectReference Include="..\..\src\Reed.csproj" />
   </ItemGroup>
 
 </Project>

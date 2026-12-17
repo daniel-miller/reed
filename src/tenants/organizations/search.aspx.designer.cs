@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Loom.Tenants
+namespace Reed.Tenants
 {
 
 

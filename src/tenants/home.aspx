@@ -1,4 +1,4 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="home.aspx.cs" Inherits="Loom.Tenants.TenantHome" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="home.aspx.cs" Inherits="Reed.Tenants.TenantHome" %>
 
 <!DOCTYPE html>
 
@@ -76,7 +76,7 @@
             </p>
 
             <p>
-                Loom also shows how incoming requests on a subdomain are automatically rerouted to use the correct path,
+                Reed also shows how incoming requests on a subdomain are automatically rerouted to use the correct path,
                 with the subdomain removed. To see this, you'll need the following IIS configuration:
             </p>
 

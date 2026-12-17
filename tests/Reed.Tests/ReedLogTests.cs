@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Loom.Diagnostics;
+using Reed.Diagnostics;
 using Xunit;
 
-namespace Loom.Tests
+namespace Reed.Tests
 {
-    public class LoomLogTests
+    public class ReedLogTests
     {
-        private sealed class CapturingLogger : ILoomLogger
+        private sealed class CapturingLogger : IReedLogger
         {
             public List<(string Level, string Format, Exception Ex, object[] Args)> Calls { get; } = new List<(string, string, Exception, object[])>();
 
@@ -19,8 +19,8 @@ namespace Loom.Tests
         [Fact]
         public void Current_returns_default_TraceLogger_when_unset()
         {
-            LoomLog.Set(null);
-            Assert.IsType<TraceLogger>(LoomLog.Current);
+            ReedLog.Set(null);
+            Assert.IsType<TraceLogger>(ReedLog.Current);
         }
 
         [Fact]
@@ -29,10 +29,10 @@ namespace Loom.Tests
             var capturing = new CapturingLogger();
             try
             {
-                LoomLog.Set(capturing);
+                ReedLog.Set(capturing);
 
-                LoomLog.Current.Info("hello {0}", "world");
-                LoomLog.Current.Error("bad", new InvalidOperationException("boom"));
+                ReedLog.Current.Info("hello {0}", "world");
+                ReedLog.Current.Error("bad", new InvalidOperationException("boom"));
 
                 Assert.Equal(2, capturing.Calls.Count);
                 Assert.Equal("info", capturing.Calls[0].Level);
@@ -41,17 +41,17 @@ namespace Loom.Tests
             }
             finally
             {
-                LoomLog.Set(null);
+                ReedLog.Set(null);
             }
         }
 
         [Fact]
         public void Set_null_restores_default_TraceLogger()
         {
-            LoomLog.Set(new CapturingLogger());
-            LoomLog.Set(null);
+            ReedLog.Set(new CapturingLogger());
+            ReedLog.Set(null);
 
-            Assert.IsType<TraceLogger>(LoomLog.Current);
+            Assert.IsType<TraceLogger>(ReedLog.Current);
         }
     }
 }

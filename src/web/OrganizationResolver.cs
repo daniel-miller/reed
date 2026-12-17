@@ -7,7 +7,7 @@ using System.Web;
 using System.Web.Hosting;
 using System.Xml;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// Determines the organization account (tenant) for the current HTTP request.
@@ -18,14 +18,14 @@ namespace Loom
         public const string SlugServerVariable = "ORGANIZATION_SLUG";
 
         /// <summary>HttpContext.Items key for the resolved organization slug.</summary>
-        public const string SlugItemKey = "Loom.OrganizationSlug";
+        public const string SlugItemKey = "Reed.OrganizationSlug";
 
         /// <summary>HttpContext.Items key for the resolved organization settings.</summary>
-        public const string SettingsItemKey = "Loom.OrganizationSettings";
+        public const string SettingsItemKey = "Reed.OrganizationSettings";
 
-        private const string RemoteDomainSettingKey = "Loom.RemoteDomain";
+        private const string RemoteDomainSettingKey = "Reed.RemoteDomain";
 
-        private const string CanonicalHostSettingKey = "Loom.CanonicalHost";
+        private const string CanonicalHostSettingKey = "Reed.CanonicalHost";
 
         private const string LocalDomain = "localhost";
 

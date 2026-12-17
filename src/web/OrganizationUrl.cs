@@ -1,7 +1,7 @@
 using System;
 using System.Web;
 
-namespace Loom
+namespace Reed
 {
     public static class OrganizationUrl
     {

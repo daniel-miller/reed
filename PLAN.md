@@ -1,4 +1,4 @@
-# Loom — Reference-Readiness Plan
+# Reed — Reference-Readiness Plan
 
 Second-pass review after initial improvements landed. Frame: code is correct for a prototype; gaps below matter when this becomes a template that other teams copy for a larger multitenancy initiative.
 
@@ -55,7 +55,7 @@ Zero coverage. Reference codebases that ship without tests teach teams it is opt
 
 Every page does `_orgContext = new WebOrganizationContext(new HttpContextWrapper(Context));`. Three repetitions today, dozens once scaled.
 
-**Fix:** Introduce `LoomPage : Page` base class with `protected IOrganizationContext OrgContext { get; }` initialized in `OnInit`. Pages inherit; the boilerplate disappears.
+**Fix:** Introduce `ReedPage : Page` base class with `protected IOrganizationContext OrgContext { get; }` initialized in `OnInit`. Pages inherit; the boilerplate disappears.
 
 ### 7. Slug validation rules diverge across the codebase
 
@@ -148,5 +148,5 @@ That `_` is a variable named underscore, not a discard. Works, but `_ = RemoteDo
 ## Top-3 to land before this becomes the template
 
 1. **#1 X-Forwarded-Proto** — anyone deploying behind a proxy hits this immediately.
-2. **#6 `LoomPage` base class** — sets the pattern future pages will copy.
+2. **#6 `ReedPage` base class** — sets the pattern future pages will copy.
 3. **#5 tests + #8 settings pre-cache** — pair naturally; tests will surface the race.

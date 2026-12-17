@@ -1,6 +1,6 @@
-# Loom
+# Reed
 
-Loom is a prototype that demonstrates **path-based multitenancy** for ASP.NET Web Forms on .NET Framework 4.8. It follows the GitHub URL convention: the first segment of every URL is either a **tenant slug** or a **reserved app-scope path**, and a shared reserved-word list disambiguates the two.
+Reed is a prototype that demonstrates **path-based multitenancy** for ASP.NET Web Forms on .NET Framework 4.8. It follows the GitHub URL convention: the first segment of every URL is either a **tenant slug** or a **reserved app-scope path**, and a shared reserved-word list disambiguates the two.
 
 ```
 /red                       → tenant "red" home
@@ -19,7 +19,7 @@ Loom is a prototype that demonstrates **path-based multitenancy** for ASP.NET We
 | **Path segment** | `example.com/acme` | Single domain. Standard SSL. Easy local development. |
 | **Query string** | `example.com?tenant=acme` | Fragile, easily lost. Not recommended. |
 
-Loom uses **path segment**. Legacy subdomain URLs are automatically redirected to the canonical path form so old links keep working during migration.
+Reed uses **path segment**. Legacy subdomain URLs are automatically redirected to the canonical path form so old links keep working during migration.
 
 ## HTTP request flow
 
@@ -80,7 +80,7 @@ src/
   context-invalid.aspx                 error page when slug unknown
   Global.asax(.cs)                     pipeline wiring
   Web.config                           rewrite rules + customErrors + HSTS
-  Loom.csproj                          legacy Web Application project
+  Reed.csproj                          legacy Web Application project
   state/
     IOrganizationContext.cs            tenant context abstraction
     OrganizationSettings.cs            immutable per-tenant data
@@ -99,7 +99,7 @@ src/
     organizations/search.aspx          tenant list
 
 tests/
-  Loom.Tests/                          xUnit + Moq test project
+  Reed.Tests/                          xUnit + Moq test project
 ```
 
 ## Key components
@@ -196,11 +196,11 @@ Production deployments should replace the seed data in `Load()` with a database 
 Hosts of the form `{environment}-{slug}.{RemoteDomain}` or `{slug}.{RemoteDomain}` are redirected to the path-based form on the canonical host. Configure with:
 
 ```xml
-<add key="Loom.RemoteDomain" value="example.com" />
-<add key="Loom.CanonicalHost" value="work.example.com" />
+<add key="Reed.RemoteDomain" value="example.com" />
+<add key="Reed.CanonicalHost" value="work.example.com" />
 ```
 
-Behavior for `Loom.RemoteDomain=example.com`, `Loom.CanonicalHost=work.example.com`:
+Behavior for `Reed.RemoteDomain=example.com`, `Reed.CanonicalHost=work.example.com`:
 
 | Inbound | Redirects to |
 |---|---|
@@ -210,7 +210,7 @@ Behavior for `Loom.RemoteDomain=example.com`, `Loom.CanonicalHost=work.example.c
 | `https://sandbox-red.example.com/about` | `https://sandbox.example.com/red/about` |
 | `https://work.example.com/red/about` | no redirect (already canonical) |
 
-`Loom.CanonicalHost` is optional and defaults to `Loom.RemoteDomain`. The subdomain check runs before the reserved-path short-circuit so that legacy URLs like `https://red.example.com/organizations/search` still redirect even though `organizations` is a reserved name.
+`Reed.CanonicalHost` is optional and defaults to `Reed.RemoteDomain`. The subdomain check runs before the reserved-path short-circuit so that legacy URLs like `https://red.example.com/organizations/search` still redirect even though `organizations` is a reserved name.
 
 ## HTTPS and security headers
 
@@ -220,14 +220,14 @@ Behavior for `Loom.RemoteDomain=example.com`, `Loom.CanonicalHost=work.example.c
 
 ## Diagnostics
 
-- `Loom.Diagnostics.LoomLog.Current` is the ambient logger. Default implementation writes to `System.Diagnostics.Trace`. Replace at startup with `LoomLog.Set(new MyLogger())`.
-- `Loom.Diagnostics.RequestId` stamps a correlation identifier in `Application_BeginRequest`. Inbound `X-Request-Id` (alphanumeric + `-`/`_`, ≤64 chars) is reused; otherwise a fresh `Guid.NewGuid("N")` is generated. The identifier is echoed back as `X-Request-Id` on the response and included in `Application_Error` log lines.
+- `Reed.Diagnostics.ReedLog.Current` is the ambient logger. Default implementation writes to `System.Diagnostics.Trace`. Replace at startup with `ReedLog.Set(new MyLogger())`.
+- `Reed.Diagnostics.RequestId` stamps a correlation identifier in `Application_BeginRequest`. Inbound `X-Request-Id` (alphanumeric + `-`/`_`, ≤64 chars) is reused; otherwise a fresh `Guid.NewGuid("N")` is generated. The identifier is echoed back as `X-Request-Id` on the response and included in `Application_Error` log lines.
 
 ## IIS Express configuration
 
 The `ORGANIZATION_SLUG` server variable must be on the IIS allowed list before URL Rewrite will set it. Locally:
 
-1. Open `.vs\loom\config\applicationhost.config` (the `.vs` folder is hidden).
+1. Open `.vs\reed\config\applicationhost.config` (the `.vs` folder is hidden).
 2. Inside `<system.webServer><rewrite>`, add:
 
 ```xml
@@ -252,20 +252,20 @@ Or edit `%windir%\system32\inetsrv\config\applicationHost.config` directly.
 
 ## Build and test
 
-The main project (`src/Loom.csproj`) is a legacy ASP.NET Web Application and requires Visual Studio's MSBuild — `dotnet build` does not work because `Microsoft.WebApplication.targets` is not in the .NET SDK. Build and run from Visual Studio 2022, or from a Developer Command Prompt:
+The main project (`src/Reed.csproj`) is a legacy ASP.NET Web Application and requires Visual Studio's MSBuild — `dotnet build` does not work because `Microsoft.WebApplication.targets` is not in the .NET SDK. Build and run from Visual Studio 2022, or from a Developer Command Prompt:
 
 ```
-msbuild loom.sln /t:Restore;Build
-vstest.console.exe tests\Loom.Tests\bin\Debug\net48\Loom.Tests.dll
+msbuild reed.sln /t:Restore;Build
+vstest.console.exe tests\Reed.Tests\bin\Debug\net48\Reed.Tests.dll
 ```
 
-The test project (`tests/Loom.Tests`) uses xUnit + Moq and covers `OrganizationCache`, `OrganizationResolver`, `OrganizationUrl`, `OrganizationHtml`, `OrganizationSettings`, and `OrganizationUrlResponseFilter`.
+The test project (`tests/Reed.Tests`) uses xUnit + Moq and covers `OrganizationCache`, `OrganizationResolver`, `OrganizationUrl`, `OrganizationHtml`, `OrganizationSettings`, and `OrganizationUrlResponseFilter`.
 
 ## Known gaps and follow-ups
 
 - The reserved list lives in two files (`OrganizationCache.ReservedSlugs` + `<rewriteMap>` in `Web.config`). Startup drift detection catches divergence; consider generating one from the other.
 - `OrganizationCache.Load()` returns hardcoded seed data. Production deployments need a database-backed loader; call `OrganizationCache.Reload()` to swap the snapshot.
-- The default `TraceLogger` writes to `System.Diagnostics.Trace`. Wire a structured logger (Serilog/NLog) via `LoomLog.Set` in `Application_Start` before production.
+- The default `TraceLogger` writes to `System.Diagnostics.Trace`. Wire a structured logger (Serilog/NLog) via `ReedLog.Set` in `Application_Start` before production.
 - Baseline security headers beyond HSTS are not configured (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Content-Security-Policy`). Add per app requirements.
 - `<customErrors mode="RemoteOnly" />` has no `defaultRedirect`. Unhandled exceptions land on the generic ASP.NET error page on remote clients. Add a dedicated error page when adopting this template.
 - The CI workflow uses the third-party `darenm/Setup-VSTest` action. Replace with a first-party alternative or call `vstest.console.exe` directly from the VS install path.

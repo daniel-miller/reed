@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Loom.Diagnostics;
+using Reed.Diagnostics;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// In-memory cache of organizations. Replaceable at runtime via <see cref="Reload"/>.
@@ -186,7 +186,7 @@ namespace Loom
                 }
                 catch (Exception ex)
                 {
-                    LoomLog.Current.Error("OrganizationCache.Reloaded subscriber threw", ex);
+                    ReedLog.Current.Error("OrganizationCache.Reloaded subscriber threw", ex);
                 }
             }
         }

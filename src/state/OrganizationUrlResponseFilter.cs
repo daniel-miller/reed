@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Loom
+namespace Reed
 {
     /// <summary>
     /// Streaming HTML response filter that prepends the current tenant slug to
